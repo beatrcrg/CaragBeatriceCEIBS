@@ -1,0 +1,15 @@
+@model InventoryMvcApp.Models.BorrowRecord
+@{ ViewData["Title"] = "Borrow Equipment"; }
+<h1 class="h3">Borrow Equipment</h1>
+<div class="card shadow-sm" style="max-width:600px"><div class="card-body">
+<form asp-action="Create">
+    <div asp-validation-summary="All" class="alert alert-danger"></div>
+    <div class="mb-3"><label asp-for="BorrowerId" class="form-label"></label>
+        <select asp-for="BorrowerId" class="form-select" asp-items="(SelectList)ViewData["BorrowerId"]!"></select></div>
+    <div class="mb-3"><label asp-for="EquipmentId" class="form-label"></label>
+        <select asp-for="EquipmentId" class="form-select" asp-items="(SelectList)ViewData["EquipmentId"]!"></select></div>
+    <div class="mb-3"><label asp-for="Quantity" class="form-label"></label><input asp-for="Quantity" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="BorrowDate" class="form-label"></label><input asp-for="BorrowDate" class="form-control" /></div>
+    <button class="btn btn-primary">Borrow</button> <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form></div></div>
+@section Scripts { @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); } }
